@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>shoping</title>
+
+    <link rel="stylesheet" href="index.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+    <script src="index.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+        
+    <nav>         
+       <div class="nav-container">
+            <a href="index.html">
+                <img src="./imgs/logo.jpg" class="logonav">
+            </a>
+
+            <div class="nav-profile">
+                <p class="nav-profile-name">Bearbug</p>
+                <div class="nav-profile-cart">
+                    <i class="fas fa-cart-shopping"></i>
+                    <div class="cartcount">
+                        5
+                    </div>
+                </div>
+            </div>
+       </div>
+    </nav>
+
+    <div class="container">
+        <div class="sidebar">
+           <input onkeyup="searchsomething(this)" id="txt_search" type="text" class="sidebar-search" placeholder="Search something...">
+            
+           <a onclick="searchproduct('ทั้งหมด')"class="sidebar-items">
+               สินค้าทั้งหมด
+           </a>
+           <a  onclick="searchproduct('ช้อน')" class="sidebar-items">
+              ช้อนสแตนเลส
+           </a>
+            <a onclick="searchproduct('หม้อ ')" class="sidebar-items">
+              หม้อ 
+           </a>
+           <a onclick="searchproduct('มีด')"class="sidebar-items">
+               มีด 
+           </a>
+            <a onclick="searchproduct('Superlock')"class="sidebar-items">
+               Superlock
+           </a>
+           <a onclick="searchproduct('กรรไกร')"class="sidebar-items">
+               กรรไกร
+           </a>
+             <a onclick="searchproduct('อุปกรณ์ช่าง')"class="sidebar-items">
+               อุปกรณ์ช่าง
+           </a>
+             <a onclick="searchproduct('อุปกรณ์เบเกอรี่')"class="sidebar-items">
+               อุปกรณ์เบเกอรี่
+           </a>
+            </a>
+             <a onclick="searchproduct('ปลั๊กไฟ')"class="sidebar-items">
+               ปลั๊กไฟ
+           </a>
+            <a onclick="searchproduct('ถาด')"class="sidebar-items">
+               ถาด
+           </a>
+        </div>
+        <div id="productlist" class="product">
+
+            
+              
+        </div>
+    </div>
+
+    <div id="modaDesc" class="modal" style="display: none;">
+        <div onclick="closeModal()" class="modal-bg"></div>
+        <div class="modal-page">
+             <h2>รายละเอียดสินค้า</h2>
+             <br>
+             <div class="modaldesc-content">
+                <img id="mdd-img" class="modaldesc-img" src="https://down-th.img.susercontent.com/file/sg-11134201-7rce5-lt6de2u08nkq59.webp" alt="">
+                <div class="modaldesc-detail">
+                <p id="mdd-name" style="font-size: 1.5vw;">KIWI มีดกีวี มีดปอก</p>
+                <p id="mdd-price" style="font-size: 1.2vw;">฿ 72</p>
+                <br>
+                <P id="mdd-desc" style="color: #adadad;">🔸ผลิตจากสแตนเลส ทนทาน ใช้ได้นาน ไม่เป็นสนิม
+
+🔸ใช้สำหรับปอก,หั่นผัก-ผลไม้,แล่เนื้อ ประกKIWI มีดกีวี มีดปอกอบอาหารได้อย่างอเนกประสงค์
+
+🔸ใบมีดปลายแหลม ด้ามจับถนัดมือ
+ ข้อแนะนำการใช้
+
+-ไม่ควรแช่หรือสัมผัสกรดหรือด่างเข้มข้น
+
+-ควรใช้ฟองน้ำในการทำความสะอาดและเช็คให้แห้งทันทีหลังใช้งาน</P>
+                 <br>
+                 <div class="btn-control">
+                    <button onclick="closeModal()" class="btn">
+                        ยกเลิก
+                    </button>
+                    <button class="btn btn-buy">
+                        สั่งซื้อ
+                    </button>
+                </div>
+            </div>
+         </div>
+       </div>
+    </div>
+
+    <div class="modal" style="display: none;">
+        <div class="modal-bg"></div>
+        <div class="modal-page">
+             <h2>รถเข็นสินค้า</h2>
+             <br>
+             <div class="cartlist">
+                <div class="cartlist-items">
+                    <div class="cartlist-left">
+                         <img src="https://down-th.img.susercontent.com/file/sg-11134201-7rce5-lt6de2u08nkq59.webp" alt="">
+                         <div class="cartlist-detail">
+                            <p style="font-size: 1.5vw;">KIWI มีดกีวี มีดปอก มีดทำอาหาร</p>
+                            <p style="font-size: 1.2vw;">฿72</p>
+                         </div>
+                    </div>
+                    <div class="cartist-right">
+                        <p class="btnc">-</p>
+                        <p style="margin: 0 20px;">1</p>
+                        <p class="btnc">+</p>
+                    </div>
+                </div>
+                 <div class="cartlist-items">
+                    <div class="cartlist-left">
+                         <img src="https://down-th.img.susercontent.com/file/adea5a93a140a9a4d50b82f76266bb43.webp" alt="">
+                         <div class="cartlist-detail">
+                            <p style="font-size: 1.5vw;">ZEBRA ช้อนสแตนเลส ตราหัวม้าลาย</p>
+                            <p style="font-size: 1.2vw;">฿40 - ฿56</p>
+                         </div>
+                    </div>
+                    <div class="cartist-right">
+                        <p class="btnc">-</p>
+                        <p style="margin: 0 20px;">1</p>
+                        <p class="btnc">+</p>
+                    </div>
+                </div>
+                 <div class="cartlist-items">
+                    <div class="cartlist-left">
+                         <img src="https://down-th.img.susercontent.com/file/th-11134207-81zte-mdwpzejcrnk449.webp" alt="">
+                         <div class="cartlist-detail">
+                            <p style="font-size: 1.5vw;">กล่องถนอมอาหาร (รุ่น Double wall)</p>
+                            <p style="font-size: 1.2vw;">฿37 - ฿184</p>
+                         </div>
+                    </div>
+                    <div class="cartist-right">
+                        <p class="btnc">-</p>
+                        <p style="margin: 0 20px;">1</p>
+                        <p class="btnc">+</p>
+                    </div>
+                </div>
+              
+             </div>
+             <div class="btn-control">
+                <button class="btn">
+                    ยกเลิก
+                </button>
+                <button class="btn btn-buy">
+                    สั่งซื้อ
+                </button>
+             </div>
+       </div>
+    </div>
+
+</body>
+</html>
